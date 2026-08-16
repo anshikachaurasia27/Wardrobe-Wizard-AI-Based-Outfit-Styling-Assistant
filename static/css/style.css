@@ -1,0 +1,137 @@
+/* ==========================================
+   WARDROBE WIZARD AI - FROSTED MESH CUSTOM UTILITIES
+   ========================================== */
+
+/* Custom dark base with corner & edge glowing color washes */
+.bg-mesh-gradient {
+  background-color: #0A0710;
+  background-image: 
+    radial-gradient(circle at 0% 0%, rgba(168, 85, 247, 0.38) 0%, transparent 60%),
+    radial-gradient(circle at 100% 0%, rgba(236, 72, 153, 0.38) 0%, transparent 60%),
+    radial-gradient(circle at 0% 50%, rgba(20, 184, 166, 0.38) 0%, transparent 55%),
+    radial-gradient(circle at 100% 50%, rgba(245, 158, 11, 0.38) 0%, transparent 55%),
+    radial-gradient(circle at 0% 100%, rgba(236, 72, 153, 0.38) 0%, transparent 60%),
+    radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.38) 0%, transparent 60%);
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+/* Dotted Mesh Background Pattern (1.5px white dots at 8% opacity, 24px grid) */
+.bg-mesh-dotted {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+/* Animated Gradient Shimmer (Used for hero outline border) */
+@keyframes gradient-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient-shimmer {
+  background-size: 200% 200%;
+  animation: gradient-shimmer 6s infinite ease;
+}
+
+/* Pulsing outline border for active analysis */
+@keyframes active-analyzing-glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(236, 72, 153, 0.25), 0 0 30px rgba(168, 85, 247, 0.15), inset 0 0 10px rgba(236, 72, 153, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(236, 72, 153, 0.55), 0 0 50px rgba(168, 85, 247, 0.35), inset 0 0 15px rgba(236, 72, 153, 0.25);
+  }
+}
+
+.animate-analyzing-glow {
+  animation: active-analyzing-glow 2.5s infinite ease-in-out;
+}
+
+/* Custom Scanning Laser Animation (Energetic visual tech line) */
+@keyframes laser-scan {
+  0% { top: 0%; opacity: 0.15; }
+  50% { top: 100%; opacity: 0.75; }
+  100% { top: 0%; opacity: 0.15; }
+}
+
+.animate-scan-laser {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent 5%, #ec4899 30%, #a855f7 50%, #14b8a6 70%, transparent 95%);
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.9), 0 0 22px rgba(168, 85, 247, 0.5);
+  animation: laser-scan 2s infinite linear;
+}
+
+@keyframes laser-glow-move {
+  0%, 100% { transform: scaleY(1); opacity: 0.1; }
+  50% { transform: scaleY(0.65); opacity: 0.03; }
+}
+
+.animate-scan-glow {
+  background: linear-gradient(to bottom, rgba(168, 85, 247, 0.15), transparent);
+  animation: laser-glow-move 2s infinite linear;
+}
+
+/* Pulsing shadow for capture button */
+@keyframes capture-pulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.35), 0 0 25px rgba(236, 72, 153, 0.15);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.6), 0 0 45px rgba(236, 72, 153, 0.3);
+  }
+}
+
+.animate-capture-pulse {
+  animation: capture-pulse 2s infinite ease-in-out;
+}
+
+/* Base custom resets for file selectors & WebKit scrollbars */
+input[type="file"]::file-selector-button {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0F0D12;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.05);
+  border: 0.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Heading pink text shadow glow */
+.text-glow-pink {
+  text-shadow: 0 0 15px rgba(251, 161, 203, 0.45);
+}
+
+/* Soft colored box shadow beneath upload card wrapper */
+#heroBorderWrapper {
+  box-shadow: 0 20px 45px -10px rgba(168, 85, 247, 0.3), 0 15px 30px -15px rgba(236, 72, 153, 0.25);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+#heroBorderWrapper:hover {
+  box-shadow: 0 25px 50px -5px rgba(168, 85, 247, 0.35), 0 20px 35px -10px rgba(236, 72, 153, 0.3);
+}
+
+/* Frosted glass style and faint border enhancements for the assessment button */
+#btnAnalyze {
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 10px 30px -5px rgba(168, 85, 247, 0.3), 0 4px 15px -5px rgba(236, 72, 153, 0.25);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+#btnAnalyze:hover:not(:disabled) {
+  box-shadow: 0 15px 35px -3px rgba(168, 85, 247, 0.45), 0 6px 20px -3px rgba(236, 72, 153, 0.35);
+}
+

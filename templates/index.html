@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wardrobe Wizard AI — Sleek Premium Glass Stylist</title>
+    <meta name="description" content="An elegant AI stylist featuring frosted glass layouts over a dotted mesh grid.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                    },
+                    colors: {
+                        baseDark: '#0A0A0F',
+                        frostedBg: 'rgba(255, 255, 255, 0.05)',
+                        frostedBorder: 'rgba(255, 255, 255, 0.1)',
+                        lavenderGray: '#BCC3D2',
+                        creamWhite: '#E2E6F0',
+                        violetAccent: '#A855F7',
+                        pinkAccent: '#EC4899',
+                        tealAccent: '#14B8A6',
+                        amberAccent: '#F59E0B',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom animations & mesh grid styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="bg-mesh-gradient text-creamWhite min-h-screen font-sans antialiased relative overflow-x-hidden pb-12">
+    
+    <!-- Dotted mesh overlay -->
+    <div class="absolute inset-0 bg-mesh-dotted pointer-events-none -z-20"></div>
+
+    <!-- Scattered Flowers Layer -->
+    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" style="z-index: -15;">
+        <!-- Flower 1: Lavender with Amber center (Scale 0.8, with Stem) -->
+        <svg class="absolute top-[12%] left-[6%] w-[20px] h-[30px] opacity-[0.8]" viewBox="0 0 24 35">
+            <path d="M12,12 Q14,24 10,35" stroke="rgba(255,255,255,0.2)" stroke-width="0.8" fill="none" />
+            <g fill="#E9B8FF">
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(72, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(144, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(216, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(288, 12, 12)" />
+            </g>
+            <circle cx="12" cy="12" r="1.8" fill="#FFC85C" />
+        </svg>
+
+        <!-- Flower 2: Pink with Teal center (Scale 0.6, no Stem) -->
+        <svg class="absolute top-[20%] right-[10%] w-[14px] h-[14px] opacity-[0.8]" viewBox="0 0 24 24">
+            <g fill="#FBA1CB">
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(72, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(144, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(216, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(288, 12, 12)" />
+            </g>
+            <circle cx="12" cy="12" r="1.8" fill="#7FEFDD" />
+        </svg>
+
+        <!-- Flower 3: Teal with Lavender center (Scale 1.1, with Stem) -->
+        <svg class="absolute top-[38%] left-[12%] w-[26px] h-[38px] opacity-[0.8]" viewBox="0 0 24 35">
+            <path d="M12,12 Q9,24 13,35" stroke="rgba(255,255,255,0.2)" stroke-width="0.8" fill="none" />
+            <g fill="#7FEFDD">
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(72, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(144, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(216, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(288, 12, 12)" />
+            </g>
+            <circle cx="12" cy="12" r="1.8" fill="#E9B8FF" />
+        </svg>
+
+        <!-- Flower 4: Amber with Pink center (Scale 0.9, with Stem) -->
+        <svg class="absolute top-[48%] right-[8%] w-[22px] h-[32px] opacity-[0.8]" viewBox="0 0 24 35">
+            <path d="M12,12 Q13,25 11,35" stroke="rgba(255,255,255,0.2)" stroke-width="0.8" fill="none" />
+            <g fill="#FFC85C">
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(72, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(144, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(216, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(288, 12, 12)" />
+            </g>
+            <circle cx="12" cy="12" r="1.8" fill="#FBA1CB" />
+        </svg>
+
+        <!-- Flower 5: Pink with Amber center (Scale 0.8, with Stem) -->
+        <svg class="absolute top-[62%] left-[8%] w-[20px] h-[30px] opacity-[0.8]" viewBox="0 0 24 35">
+            <path d="M12,12 Q10,23 14,35" stroke="rgba(255,255,255,0.2)" stroke-width="0.8" fill="none" />
+            <g fill="#FBA1CB">
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(72, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(144, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(216, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(288, 12, 12)" />
+            </g>
+            <circle cx="12" cy="12" r="1.8" fill="#FFC85C" />
+        </svg>
+
+        <!-- Flower 6: Lavender with Teal center (Scale 0.7, no Stem) -->
+        <svg class="absolute top-[68%] right-[15%] w-[17px] h-[17px] opacity-[0.8]" viewBox="0 0 24 24">
+            <g fill="#E9B8FF">
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(72, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(144, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(216, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(288, 12, 12)" />
+            </g>
+            <circle cx="12" cy="12" r="1.8" fill="#7FEFDD" />
+        </svg>
+
+        <!-- Flower 7: Teal with Pink center (Scale 0.9, with Stem) -->
+        <svg class="absolute top-[80%] left-[14%] w-[22px] h-[32px] opacity-[0.8]" viewBox="0 0 24 35">
+            <path d="M12,12 Q13,24 11,35" stroke="rgba(255,255,255,0.2)" stroke-width="0.8" fill="none" />
+            <g fill="#7FEFDD">
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(72, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(144, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(216, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(288, 12, 12)" />
+            </g>
+            <circle cx="12" cy="12" r="1.8" fill="#FBA1CB" />
+        </svg>
+
+        <!-- Flower 8: Amber with Lavender center (Scale 1.0, no Stem) -->
+        <svg class="absolute top-[88%] right-[8%] w-[24px] h-[24px] opacity-[0.8]" viewBox="0 0 24 24">
+            <g fill="#FFC85C">
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(72, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(144, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(216, 12, 12)" />
+                <ellipse cx="12" cy="7.5" rx="2" ry="4.5" transform="rotate(288, 12, 12)" />
+            </g>
+            <circle cx="12" cy="12" r="1.8" fill="#E9B8FF" />
+        </svg>
+
+        <!-- Sparkles / Stars -->
+        <!-- Sparkle 1: Lavender -->
+        <svg class="absolute top-[28%] left-[25%] w-[12px] h-[12px] opacity-[0.8] animate-pulse" viewBox="0 0 24 24" fill="none">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="#E9B8FF" />
+        </svg>
+
+        <!-- Sparkle 2: Pink -->
+        <svg class="absolute top-[44%] right-[22%] w-[14px] h-[14px] opacity-[0.8] animate-pulse" viewBox="0 0 24 24" fill="none">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="#FBA1CB" />
+        </svg>
+
+        <!-- Sparkle 3: Teal -->
+        <svg class="absolute top-[56%] left-[15%] w-[12px] h-[12px] opacity-[0.8] animate-pulse" viewBox="0 0 24 24" fill="none">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="#7FEFDD" />
+        </svg>
+
+        <!-- Sparkle 4: Amber -->
+        <svg class="absolute top-[82%] right-[28%] w-[14px] h-[14px] opacity-[0.8] animate-pulse" viewBox="0 0 24 24" fill="none">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" fill="#FFC85C" />
+        </svg>
+    </div>
+
+    <main class="max-w-3xl mx-auto px-4 py-8 md:py-14 flex flex-col gap-10">
+        
+        <!-- Header -->
+        <header class="text-center flex flex-col items-center gap-2">
+            <div class="text-[10px] tracking-[0.25em] uppercase text-violetAccent font-semibold flex items-center gap-1.5 font-display">
+                <span>✦</span> AI Glass Stylist <span>✦</span>
+            </div>
+            <h1 class="font-display text-4xl md:text-5xl text-white font-bold tracking-tight text-glow-pink">
+                Wardrobe Wizard <span class="bg-gradient-to-r from-violetAccent to-pinkAccent bg-clip-text text-transparent">AI</span>
+            </h1>
+            <p class="text-neutral-500 text-xs md:text-sm font-normal max-w-sm">
+                Frosted glass visual diagnostics powered by GPT-4o Vision.
+            </p>
+        </header>
+
+        <!-- Step 1: Occasion Pill Selector (Frosted Cards Style) -->
+        <section class="flex flex-col items-center gap-3.5">
+            <h2 class="text-xs font-semibold text-neutral-400 tracking-[0.08em] uppercase font-display">Choose Target Occasion</h2>
+            
+            <!-- Pill shaped selectors -->
+            <div class="flex flex-wrap justify-center gap-2.5 max-w-xl" id="occasionPillsContainer">
+                <button type="button" class="occasion-pill px-5.5 py-2 rounded-full text-xs md:text-sm shadow-sm transition-all duration-300 font-display font-medium" data-value="Casual">
+                    Casual
+                </button>
+                <button type="button" class="occasion-pill px-5.5 py-2 rounded-full text-xs md:text-sm shadow-sm transition-all duration-300 font-display font-medium" data-value="Formal">
+                    Formal
+                </button>
+                <button type="button" class="occasion-pill px-5.5 py-2 rounded-full text-xs md:text-sm shadow-sm transition-all duration-300 font-display font-medium" data-value="Party">
+                    Party
+                </button>
+                <button type="button" class="occasion-pill px-5.5 py-2 rounded-full text-xs md:text-sm shadow-sm transition-all duration-300 font-display font-medium" data-value="Work">
+                    Work
+                </button>
+            </div>
+            
+            <input type="hidden" id="occasionSelect" value="Casual">
+        </section>
+
+        <!-- Main Workspace Frame -->
+        <div class="flex flex-col gap-6 w-full max-w-md mx-auto">
+            
+            <!-- Violet-pink-amber gradient outline wrapper (0.5px faint gradient border card) -->
+            <div class="p-[0.5px] bg-gradient-to-r from-violetAccent via-pinkAccent to-amberAccent rounded-[20px] relative shadow-lg shadow-violetAccent/5" id="heroBorderWrapper">
+                
+                <div class="w-full aspect-[4/3] rounded-[19.5px] overflow-hidden bg-white/[0.03] backdrop-blur-md relative transition-all duration-500" id="heroFrame">
+                    
+                    <!-- Shared Image Preview element -->
+                    <img id="imagePreview" src="" alt="Outfit preview" class="w-full h-full object-contain hidden z-10 relative">
+
+                    <!-- Upload zone Pane -->
+                    <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center cursor-pointer select-none" id="paneUpload">
+                        <input type="file" id="fileInput" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer z-20">
+                        <div class="flex flex-col items-center gap-3.5">
+                            <div class="w-13 h-13 rounded-full bg-white/[0.04] border border-white/5 flex items-center justify-center text-neutral-400 group-hover:text-white transition-colors duration-300">
+                                <svg class="w-5 h-5 fill-none stroke-current" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-semibold text-white font-display">Upload garment image</p>
+                                <p class="text-[11px] text-neutral-500 mt-1 font-light">Drag and drop or browse files</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live camera Pane -->
+                    <div class="w-full h-full hidden relative" id="paneCamera">
+                        <video id="cameraStream" autoplay playsinline class="w-full h-full object-cover"></video>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center gap-3.5 bg-black/85 p-4 text-center z-15" id="cameraFallback">
+                            <svg class="w-9 h-9 text-neutral-600 fill-none stroke-current" stroke-width="1.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <p class="text-xs text-neutral-500 font-light">Camera stream inactive.</p>
+                            <button type="button" class="px-4.5 py-1.5 rounded-full bg-white/[0.04] border border-white/5 text-xs text-white hover:bg-white/10 transition-all duration-300" id="btnStartCamera">
+                                Enable Camera
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Laser scanning visuals overlay -->
+                    <div class="absolute inset-0 z-20 hidden" id="scanningOverlay">
+                        <div class="animate-scan-laser"></div>
+                        <div class="animate-scan-glow absolute inset-0"></div>
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/60">
+                            <div class="text-[11px] uppercase tracking-[0.25em] text-pinkAccent font-bold font-display animate-pulse">
+                                Analyzing Garment Matching...
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Remove image preview -->
+                    <button type="button" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/60 border border-white/5 text-neutral-400 hover:text-white flex items-center justify-center shadow-md transition-all duration-300 z-30 hidden" id="btnClearPreview" title="Remove image">
+                        ✕
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Inter tab action buttons -->
+            <div class="flex flex-col items-center gap-4 w-full" id="controllerContainer">
+                
+                <!-- Camera snap trigger -->
+                <div class="flex flex-col items-center gap-3.5 hidden" id="cameraControls">
+                    <button type="button" class="animate-capture-pulse w-15 h-15 rounded-full bg-gradient-to-r from-violetAccent to-pinkAccent flex items-center justify-center shadow-md shadow-violetAccent/30 group active:scale-95 transition-transform duration-100" id="btnCapture" title="Take Photo">
+                        <span class="w-4 h-4 rounded-full bg-white"></span>
+                    </button>
+                    
+                    <button type="button" class="text-xs text-neutral-500 hover:text-neutral-300 border-b border-dashed border-neutral-800 pb-0.5 transition-all duration-300 font-display" onclick="setMode('upload')">
+                        Upload image instead
+                    </button>
+                </div>
+
+                <!-- Upload trigger button -->
+                <div class="flex flex-col items-center gap-3.5 w-full" id="uploadControls">
+                    <button type="button" class="w-full py-3.5 rounded-full bg-gradient-to-r from-violetAccent to-pinkAccent text-white font-semibold text-xs tracking-wider shadow-sm hover:scale-[1.01] active:scale-100 disabled:opacity-40 disabled:pointer-events-none transition-all duration-300 font-display border border-white/15 backdrop-blur-sm shadow-[0_8px_30px_rgba(168,85,247,0.3)]" id="btnAnalyze" disabled>
+                        RUN STYLING ASSESSMENT
+                    </button>
+                    
+                    <button type="button" class="text-xs text-neutral-500 hover:text-neutral-300 border-b border-dashed border-neutral-800 pb-0.5 transition-all duration-300 font-display" onclick="setMode('camera')">
+                        Use live camera instead
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Step 3: Result Card Dashboard (Frosted Card layout) -->
+        <section class="w-full max-w-2xl mx-auto hidden" id="resultPanel">
+            
+            <div class="bg-white/[0.05] border-[0.5px] border-white/10 backdrop-blur-md rounded-[20px] p-6 md:p-8 flex flex-col md:grid md:grid-cols-5 gap-8 items-start shadow-xl relative overflow-hidden">
+                
+                <!-- Internal glow cloud -->
+                <div class="absolute -top-10 -left-10 w-36 h-36 rounded-full bg-violetAccent/8 blur-xl pointer-events-none"></div>
+
+                <!-- Left Column: Outfit thumbnail and score circle overlay -->
+                <div class="md:col-span-2 w-full aspect-[4/3] md:aspect-square rounded-[16px] overflow-hidden bg-black/30 relative border border-white/5">
+                    <img id="resultThumbnail" src="" alt="Outfit thumbnail" class="w-full h-full object-contain">
+                    
+                    <!-- circular score progress ring -->
+                    <div class="absolute bottom-3 right-3 bg-black/75 backdrop-blur-md border border-white/5 rounded-full p-2 flex items-center justify-center shadow-lg">
+                        <div class="relative w-11 h-11 flex items-center justify-center">
+                            <svg class="w-full h-full transform -rotate-90">
+                                <circle class="text-neutral-900" stroke-width="2.5" stroke="currentColor" fill="transparent" r="18" cx="22" cy="22"/>
+                                <circle id="gaugeProgressRing" class="text-amberAccent transition-all duration-1000" stroke-width="2.5" stroke-dasharray="113.1" stroke-dashoffset="113.1" stroke-linecap="round" stroke="currentColor" fill="transparent" r="18" cx="22" cy="22"/>
+                            </svg>
+                            <span class="absolute text-[11px] font-bold text-amberAccent tracking-tighter" id="resultScore">85</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Styling Breakdowns and Lists -->
+                <div class="md:col-span-3 w-full flex flex-col gap-5.5">
+                    
+                    <!-- Header -->
+                    <div class="flex flex-col gap-1">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[9px] tracking-wider uppercase font-bold text-white bg-violetAccent px-3.5 py-1 rounded-full font-display" id="badgeOccasionText">Casual</span>
+                            <span class="text-xs font-semibold text-neutral-400" id="resultSuitability">Good Fit</span>
+                        </div>
+                        <h3 class="font-display text-2xl text-white font-bold mt-2">Stylist Verdict</h3>
+                        <p class="text-neutral-300 text-xs md:text-sm font-normal leading-relaxed mt-0.5 font-light" id="resultReasoning">
+                            The item looks great! Soft tones mesh well with casual activities, and can be easily dressed up.
+                        </p>
+                    </div>
+
+                    <!-- Attribute Chip tags (15% opacity fills) -->
+                    <div class="flex flex-wrap gap-2 pt-0.5">
+                        <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-tealAccent/15 text-[#2DD4BF] border border-[#14B8A6]/20" id="valType">Blazer</span>
+                        <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-violetAccent/15 text-[#C084FC] border border-[#A855F7]/20" id="valColor">Lavender</span>
+                        <span class="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-amberAccent/15 text-[#FBBF24] border border-[#F59E0B]/20" id="valStyle">Vintage</span>
+                    </div>
+
+                    <!-- Split visual sections: Works vs Improve -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- What Works (Teal Accent Border Glow) -->
+                        <div class="bg-tealAccent/[0.05] border border-tealAccent/15 shadow-[0_0_12px_rgba(20,184,166,0.05)] rounded-[16px] p-4 flex flex-col gap-2">
+                            <div class="flex items-center gap-1.5 text-xs font-bold text-[#2DD4BF] font-display">
+                                <span>✓</span>
+                                <h4>What Works</h4>
+                            </div>
+                            <ul class="text-[11px] text-neutral-400 flex flex-col gap-1.5 list-disc pl-3" id="listWorks">
+                                <li>Structured layers create formal balance</li>
+                            </ul>
+                        </div>
+
+                        <!-- Try Instead (Amber Accent Border Glow) -->
+                        <div class="bg-amberAccent/[0.05] border border-amberAccent/15 shadow-[0_0_12px_rgba(245,158,11,0.05)] rounded-[16px] p-4 flex flex-col gap-2">
+                            <div class="flex items-center gap-1.5 text-xs font-bold text-amberAccent font-display">
+                                <span>⚠</span>
+                                <h4>Try Instead</h4>
+                            </div>
+                            <ul class="text-[11px] text-neutral-400 flex flex-col gap-1.5 list-disc pl-3" id="listChanges">
+                                <li>Swap belt lines</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Bullet styling tips (Cream visual body texts) -->
+                    <div class="flex flex-col gap-2 border-t border-white/5 pt-4">
+                        <h4 class="text-xs font-bold text-neutral-300 font-display">Styling Tips</h4>
+                        <ul class="text-xs text-neutral-400 flex flex-col gap-1.5 list-none font-light" id="listTips">
+                            <li class="flex items-start gap-2">
+                                <span class="text-pinkAccent mt-0.5">✦</span>
+                                <span class="text-creamWhite">Add a neutral pocket square for visual contrast.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Optimization details / reset -->
+                    <div class="flex items-center justify-between border-t border-white/5 pt-4 mt-1">
+                        <div class="text-[9px] text-neutral-500 flex gap-2 font-mono" id="optimizationMetadata">
+                            <span>OPT: 800x600 px</span>
+                            <span>•</span>
+                            <span>85% COMPRESSED</span>
+                        </div>
+                        <button type="button" class="text-xs text-neutral-400 hover:text-white transition-colors duration-300 font-display font-medium" onclick="resetApp()">
+                            Evaluate another
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Error Toast Notification -->
+    <div id="errorToast" class="fixed bottom-4 right-4 max-w-sm bg-white/[0.05] border border-white/10 rounded-[16px] p-4 text-creamWhite shadow-2xl backdrop-blur-md flex items-center justify-between gap-3 hidden z-50">
+        <span class="text-xs font-normal" id="toastMessage">An error occurred</span>
+        <button class="text-neutral-400 hover:text-white text-xs font-bold" onclick="hideToast()">✕</button>
+    </div>
+
+    <!-- Hidden snapshot canvas -->
+    <canvas id="hiddenCanvas" class="hidden"></canvas>
+
+    <!-- App JavaScript Logic -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
